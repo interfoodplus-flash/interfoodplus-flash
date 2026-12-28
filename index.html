@@ -26,6 +26,7 @@ figure{margin:0;background:#10141a;border-radius:18px;overflow:hidden;text-align
 .wide{grid-column:1/-1}
 img{display:block;width:100%;height:280px;object-fit:cover}.wide img{height:auto}
 figcaption{padding:10px;font-weight:600;color:#8dc63f}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
 .warn{font-size:13px;opacity:.85;margin:0 0 32px}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20800%27%3E%3Cpath%20d%3D%27M390%200L330%2090L352%20100L290%20210L318%20214L262%20330%27%20fill%3D%27none%27%20stroke%3D%27%234fa8ff%27%20stroke-width%3D%279%27%20opacity%3D%270.18%27/%3E%3Cpath%20d%3D%27M390%200L330%2090L352%20100L290%20210L318%20214L262%20330%27%20fill%3D%27none%27%20stroke%3D%27%234fa8ff%27%20stroke-width%3D%272.5%27%20opacity%3D%270.85%27/%3E%3Cpath%20d%3D%27M330%2090L270%20130L262%20165M290%20210L338%20265L332%20300%27%20fill%3D%27none%27%20stroke%3D%27%234fa8ff%27%20stroke-width%3D%271.2%27%20opacity%3D%270.6%27/%3E%3Cpath%20d%3D%27M0%20390L62%20450L42%20466L110%20560L86%20572L140%20690%27%20fill%3D%27none%27%20stroke%3D%27%23a6e04a%27%20stroke-width%3D%279%27%20opacity%3D%270.18%27/%3E%3Cpath%20d%3D%27M0%20390L62%20450L42%20466L110%20560L86%20572L140%20690%27%20fill%3D%27none%27%20stroke%3D%27%23a6e04a%27%20stroke-width%3D%272.5%27%20opacity%3D%270.85%27/%3E%3Cpath%20d%3D%27M62%20450L128%20470L150%20510M110%20560L58%20620L62%20660%27%20fill%3D%27none%27%20stroke%3D%27%23a6e04a%27%20stroke-width%3D%271.2%27%20opacity%3D%270.6%27/%3E%3C/svg%3E") center/cover;animation:flash 6s infinite}
 html{background:#050608}
@@ -51,6 +52,7 @@ body::after{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
 </div>
 <main>
   <h2>Buyurtmani hisoblang</h2>
+  <p>Buyurtma blokda qabul qilinadi: 1 blokda 24 dona.</p>
   <div id="list"></div>
   <div class="total" aria-live="polite">Buyurtma summasi<strong id="sum">0 so‘m</strong>Yetkazib berish bepul</div>
   <a class="map" href="https://maps.app.goo.gl/Py2DXdJ5nX619Ezo7?g_st=ac">📍 Manzilimiz xaritada</a>
@@ -61,10 +63,11 @@ body::after{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;
 const items=[["Ultra 0,45 l",9167],["Original 0,45 l",9167],["Original 0,35 l",8333],["Original 0,25 l",6667],["Bubble Gum 0,25 l",6667],["Mojito 0,25 l",6667],["Granat 0,25 l",6667]];
 const fmt=n=>n.toLocaleString("ru-RU")+" so‘m";
 const list=document.getElementById("list");
+const BLOK=24;
 items.forEach(([v,p])=>list.insertAdjacentHTML("beforeend",
-`<div class="row"><div><b>${v}</b><span>${fmt(p)}</span></div><div class="qty"><button data-d="-1" aria-label="Kamaytirish">−</button><input type="number" min="0" value="0" inputmode="numeric" aria-label="${v} soni"><button data-d="1" aria-label="Ko‘paytirish">+</button></div></div>`));
+`<div class="row"><div><b>${v}</b><span>1 dona: ${fmt(p)}</span><span>1 blok (${BLOK} dona): ${fmt(p*BLOK)}</span></div><div class="qty"><button data-d="-1" aria-label="Kamaytirish">−</button><input type="number" min="0" value="0" inputmode="numeric" aria-label="${v}, blok soni"><button data-d="1" aria-label="Ko‘paytirish">+</button></div></div>`));
 const inputs=[...list.querySelectorAll("input")];
-const calc=()=>document.getElementById("sum").textContent=fmt(inputs.reduce((s,el,i)=>s+Math.max(0,Math.floor(+el.value||0))*items[i][1],0));
+const calc=()=>document.getElementById("sum").textContent=fmt(inputs.reduce((s,el,i)=>s+Math.max(0,Math.floor(+el.value||0))*items[i][1]*BLOK,0));
 const add=(el,d)=>{el.value=Math.max(0,(+el.value||0)+d);calc()};
 list.addEventListener("click",e=>{const d=e.target.dataset.d;if(d)add(e.target.parentNode.querySelector("input"),+d)});
 list.addEventListener("input",calc);

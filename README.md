@@ -1,4 +1,6 @@
-# Savdo reja-fakt hisoblagichi
+[![Ko'rishlar](https://hits.sh/interfoodplus-flash.github.io/interfoodplus-flash.svg?label=Ko%27rishlar)](https://hits.sh/interfoodplus-flash.github.io/interfoodplus-flash/)
+
+# Savdo reja-fakt hisoblagichi# Savdo reja-fakt hisoblagichi
 
 Hududlar bo'yicha rejaning bajarilishi, oy oxiri prognozi va rejaga yetish uchun kunlik kerakli hajmni hisoblaydi.
 

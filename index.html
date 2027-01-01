@@ -40,7 +40,8 @@ body{
   padding:calc(10px + env(safe-area-inset-top)) 16px 10px;max-width:720px;margin:0 auto;
   background:rgba(5,6,8,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);letter-spacing:.2px}
-.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff;font-size:17px}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--blue);color:#fff}
+.brand-mark svg{width:19px;height:19px;display:block}
 #menuBtn{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card2);color:var(--text);
   border-radius:12px;padding:10px 14px;font:600 14px Rubik,Arial,sans-serif;cursor:pointer;min-height:44px}
 #menuBtn:hover{border-color:var(--green)}
@@ -128,7 +129,7 @@ h2{font-style:italic;font-weight:900;font-size:26px;margin:0 0 6px}
 <body>
 <div class="bg" aria-hidden="true"></div>
 <header class="topbar">
-  <div class="brand"><span class="brand-mark">⚡</span><b>interfoodplus-flash</b></div>
+  <div class="brand"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 1.5 3.5 13.6h6.1L9.4 22.5 20.5 10.2h-6.1l-.8-8.7z"/></svg></span><b>interfoodplus-flash</b></div>
   <button id="menuBtn" type="button" aria-label="Menyu" aria-haspopup="dialog" aria-expanded="false"><span>☰</span> Menyu</button>
 </header>
 <div class="hero">

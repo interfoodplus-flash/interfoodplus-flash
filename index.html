@@ -52,13 +52,6 @@ h1{font:italic 900 clamp(52px,17vw,116px)/.86 Rubik,Arial,sans-serif;color:#e8ee
 h2{font-style:italic;font-weight:900;font-size:26px;margin:0 0 6px}
 .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
 .card{background:rgba(16,20,26,.9);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.help{margin:18px 0 26px}
-.help h2{font-size:20px;margin-bottom:6px}
-.tg{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;
-  font-weight:600;padding:13px;border-radius:13px;margin:12px 0;min-height:48px}
-.tg:hover{filter:brightness(1.1)}
-details summary{cursor:pointer;color:var(--green);font-weight:600;padding:6px 0}
-details p{margin:8px 0 4px;font-size:14px;color:#d4dce4}
 .list{display:grid;gap:12px}
 .row{display:grid;grid-template-columns:84px 1fr;gap:4px 12px;align-items:center;
   background:rgba(16,20,26,.92);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
@@ -144,15 +137,6 @@ details p{margin:8px 0 4px;font-size:14px;color:#d4dce4}
   <p>Ta’mlari: Original, Ultra, Bubble Gum, Mojito, Granat.</p>
 </div>
 <main class="wrap">
-  <section class="card help" id="yordam">
-    <h2>Yordam</h2>
-    <p>Savollaringiz bo‘lsa, bizga yozing:</p>
-    <a class="tg" href="https://t.me/interfoodflash_bot" target="_blank" rel="noopener">✈️ Telegram: @interfoodflash_bot</a>
-    <details><summary>Ko‘p so‘raladigan savollar</summary>
-      <p><b>Yetkazib berish bepulmi?</b> Ha, yetkazib berish bepul.</p>
-      <p><b>Buyurtma qanday beriladi?</b> Mahsulot blok bilan sotiladi. Blok sonini tanlang, summa o‘zi chiqadi.</p>
-    </details>
-  </section>
   <section class="order">
     <h2>Buyurtmani hisoblang</h2>
     <p class="sub">Buyurtma blokda qabul qilinadi: har bir blok o‘z donasi bilan.</p>
@@ -165,7 +149,7 @@ details p{margin:8px 0 4px;font-size:14px;color:#d4dce4}
       <strong id="sum" aria-live="polite">0 so‘m</strong>
       <span class="free" id="blocksInfo">0 blok · Yetkazib berish bepul</span>
     </div>
-    <button id="sendBtn" class="send" type="button" disabled>✈️ Buyurtirish</button>
+    <button id="sendBtn" class="send" type="button" disabled>📋 Nusxalash</button>
   </div>
   <a class="map" href="https://maps.app.goo.gl/Py2DXdJ5nX619Ezo7?g_st=ac" target="_blank" rel="noopener">📍 Manzilimiz xaritada</a>
   <p class="warn"><b>18+</b> 18 yoshga to‘lmaganlar, homilador va emizikli ayollar, yurak faoliyati buzilgan va qon bosimi baland kishilarga tavsiya etilmaydi. Me’yoridan ortiq iste’mol qilish sog‘liq uchun zararli.</p>
@@ -228,8 +212,7 @@ sendBtn.onclick=async()=>{
   const msg="Assalomu alaykum! Buyurtma:\n"+lines.join("\n")+"\n\nJami: "+sumEl.textContent+"\nYetkazib berish bepul.";
   try{await navigator.clipboard.writeText(msg)}
   catch{const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
-  toast("Buyurtma nusxalandi. Telegramga yuboring");
-  window.open("https://t.me/interfoodflash_bot","_blank","noopener");
+  toast("Buyurtma nusxalandi");
 };
 calc();
 </script>

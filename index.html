@@ -150,7 +150,7 @@ h2{font-style:italic;font-weight:900;font-size:26px;margin:0 0 6px}
       <strong id="sum" aria-live="polite">0 so‘m</strong>
       <span class="free" id="blocksInfo">0 blok · Yetkazib berish bepul</span>
     </div>
-    <button id="sendBtn" class="send" type="button" disabled>📋 Nusxalash</button>
+    <button id="sendBtn" class="send" type="button" disabled>📋 Buyurtma berish</button>
   </div>
   <a class="map" href="https://maps.app.goo.gl/Py2DXdJ5nX619Ezo7?g_st=ac" target="_blank" rel="noopener">📍 Manzilimiz xaritada</a>
   <p class="warn"><b>18+</b> 18 yoshga to‘lmaganlar, homilador va emizikli ayollar, yurak faoliyati buzilgan va qon bosimi baland kishilarga tavsiya etilmaydi. Me’yoridan ortiq iste’mol qilish sog‘liq uchun zararli.</p>
@@ -213,7 +213,7 @@ sendBtn.onclick=async()=>{
   const msg="Assalomu alaykum! Buyurtma:\n"+lines.join("\n")+"\n\nJami: "+sumEl.textContent+"\nYetkazib berish bepul.";
   try{await navigator.clipboard.writeText(msg)}
   catch{const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}
-  toast("Buyurtma nusxalandi");
+  toast("Buyurtma matni nusxalandi");
 };
 calc();
 </script>
